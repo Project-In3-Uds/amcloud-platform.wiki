@@ -85,6 +85,4 @@ Le sous-dossier `postgres/` contient généralement un Dockerfile adapté à la 
 - Voir la page [[Déploiement avec Docker Compose]] pour l’orchestration multi-services.
 - Pour la gestion des variables d’environnement et fichiers `.env` : [[Environnements (.env)]]
 
----
-
-N’hésite pas à adapter chaque Dockerfile selon les besoins particuliers de chaque service (ports, JAR, profils Spring, etc.).
+--
