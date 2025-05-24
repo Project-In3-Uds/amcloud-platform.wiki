@@ -22,7 +22,7 @@ Vous trouverez ici des guides pour démarrer, comprendre la structure du dépôt
 
 ## Pages du Wiki
 
-- [[Accueil]] (vous êtes ici)
+- [[Accueil]] 
 - [[Scripts]] — Détail des scripts et comment les utiliser
 - [[Docker]] — Structure du dossier docker et explications des Dockerfiles
 - [[Environnements (.env)]] — Gestion des variables d’environnement et bonnes pratiques
