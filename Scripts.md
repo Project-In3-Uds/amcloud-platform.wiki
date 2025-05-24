@@ -137,7 +137,3 @@ sudo apt install -y openjdk-17-jdk git maven curl wget unzip
 - Voir la page [[Environnements (.env)]] pour les bonnes pratiques de configuration des variables d’environnement.
 - Pour comprendre la structure Docker : [[Docker]]
 - Pour l’orchestration multi-services : [[Déploiement avec Docker Compose]]
-
----
-
-N’hésite pas à enrichir cette page au fil des évolutions de la plateforme et de ses scripts.
