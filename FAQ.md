@@ -107,4 +107,3 @@ Consultez le Wiki du dépôt, avec des pages dédiées :
 
 ---
 
-N’hésitez pas à enrichir cette FAQ au fil de vos besoins !
