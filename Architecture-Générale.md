@@ -1,116 +1,79 @@
-# Guide de Démarrage Rapide — amcloud-platform
+# Architecture Générale — amcloud-platform
 
-Ce guide vous permet de lancer rapidement l’ensemble de la plateforme amcloud-platform sur votre environnement local ou serveur de développement.
-
----
-
-## 1. Prérequis système
-
-Avant toute chose, assurez-vous que votre machine dispose des outils suivants :
-
-- Ubuntu/Debian (ou compatible)
-- Docker & Docker Compose
-- Java 17 (OpenJDK)
-- Git
-- Maven
-- curl, wget, unzip
-
-Vous pouvez automatiser l’installation avec le script fourni :
-
-```bash
-./scripts/setup-prerequis.sh
-```
-Suivez les instructions pour installer Node.js et Docker si nécessaire.
+Cette page décrit l’architecture principale de la plateforme amcloud-platform.  
+L’objectif est d’offrir une vue d’ensemble des composants, de leurs interactions et des choix techniques structurants.
 
 ---
 
-## 2. Configuration des variables d’environnement
+## Vue d’ensemble
 
-Renseignez les fichiers `.env` pour chaque service dans le dossier `env/`.  
-Chaque fichier doit contenir les variables d’environnement spécifiques au service concerné (voir [[Environnements (.env)]] pour plus de détails).
+amcloud-platform est une plateforme modulaire basée sur une architecture **microservices**.  
+Chaque service est indépendant, déployable séparément, et communique avec les autres via des APIs ou des files d’échange.
 
-**Exemple** :  
-`env/.env.billing`
-```
-BILLING_DB_HOST=postgres
-BILLING_DB_PORT=5432
-...
-```
+### Principaux composants
 
----
-
-## 3. Compilation des services (optionnel pour build local)
-
-Si vous souhaitez builder les jars localement avant de créer les images Docker, utilisez les scripts de déploiement spécifiques :
-
-```bash
-./scripts/deploy-billing.sh    # pour le service billing
-./scripts/deploy-all.sh        # pour tous les services
-```
+| Service           | Rôle principal                                                     |
+|-------------------|--------------------------------------------------------------------|
+| **gateway**       | Point d’entrée unique de la plateforme, fait office de reverse proxy et de routeur d’API. |
+| **iam**           | Gestion des utilisateurs, authentification, autorisation (Identity & Access Management). |
+| **billing**       | Gestion de la facturation, suivi et génération des paiements.      |
+| **reservation**   | Gestion des réservations et des ressources réservables.            |
+| **notification**  | Envoi des notifications (email, SMS, etc.) aux utilisateurs.       |
+| **invitation**    | Gestion des invitations et onboarding d’utilisateurs.              |
+| **config-server** | Centralisation et distribution de la configuration pour tous les services. |
+| **postgres**      | Base de données principale, utilisée par l’ensemble des services.  |
 
 ---
 
-## 4. Construction des images Docker
+## Schéma logique simplifié
 
-Si vous avez le code source, compilez chaque service avec Maven, puis construisez les images Docker :
-
-```bash
-docker-compose build
 ```
+ [ Utilisateur ]
+        |
+     [gateway]
+        |
+   +----+----+----------+----------+----------+---------+
+   |         |          |          |          |         |
+[iam]   [billing] [reservation] [notification] [invitation]
+   |         |          |          |          |
+   +---------+----------+----------+----------+
+                     |
+                [postgres]
+            (base de données)
+```
+
+- **gateway** relaie toutes les requêtes entrantes vers les bons services internes.
+- Chaque microservice a accès à la base de données Postgres (schémas séparés ou communs selon les besoins).
+- Le **config-server** fournit la configuration centralisée à chaque service au démarrage.
+- **notification** et **invitation** peuvent s’interfacer avec des services externes (email, SMS...).
 
 ---
 
-## 5. Lancement de la plateforme
+## Communication inter-services
 
-Démarrez tous les services et dépendances avec Docker Compose :
-
-```bash
-docker-compose up -d
-```
-
-Cela lancera tous les containers (API, bases de données, etc.).  
-Vérifiez le statut des services avec :
-
-```bash
-docker-compose ps
-```
+- **HTTP REST** (principalement, via gateway)
+- **Variables d’environnement** pour la configuration, injectées par Docker/Docker Compose
+- **Logs** centralisés dans les containers (consultables via Docker ou scripts)
 
 ---
 
-## 6. Vérification du bon fonctionnement
+## Points clés de conception
 
-Utilisez le script de vérification :
-
-```bash
-./scripts/check-services.sh
-```
-
-Ou consultez les logs :
-
-```bash
-docker-compose logs -f
-```
-
-Les services doivent être accessibles sur les ports définis dans les fichiers `.env` et `docker-compose.yml`.
+- **Isolation** : chaque service peut évoluer et être déployé indépendamment.
+- **Scalabilité** : possibilité d’ajouter des instances de chaque service selon la charge.
+- **Sécurité** : IAM centralisé, communications internes non exposées à l’extérieur sauf via gateway.
+- **Automatisation** : scripts Bash pour le déploiement, orchestration Docker Compose.
 
 ---
 
-## 7. Arrêt de la plateforme
+## Pour aller plus loin
 
-Pour tout arrêter proprement :
-
-```bash
-docker-compose down
-```
-
----
-
-## Ressources complémentaires
-
-- [[Scripts]] — Automatisation du déploiement
-- [[Docker]] — Construction et structure des images
-- [[Déploiement avec Docker Compose]] — Orchestration multi-services
-- [[Environnements (.env)]] — Gestion des variables d’environnement
+- Voir [[Docker]] pour la structure des images de chaque service.
+- Voir [[Déploiement avec Docker Compose]] pour l’orchestration multi-services.
+- Voir [[Environnements (.env)]] pour la gestion de la configuration.
+- Voir [[Scripts]] pour l'automatisation du déploiement.
 
 ---
+
+N’hésitez pas à adapter ce schéma selon l’évolution de vos besoins et de l’architecture de la plateforme.
 
