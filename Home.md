@@ -27,6 +27,7 @@ Vous trouverez ici des guides pour démarrer, comprendre la structure du dépôt
 - [[Docker]] — Structure du dossier docker et explications des Dockerfiles
 - [[Environnements (.env)]] — Gestion des variables d’environnement et bonnes pratiques
 - [[Déploiement avec Docker Compose]] — Comment utiliser `docker-compose.yml`
+- [[Azure deployment]]
 - [[Architecture Générale]] — Vue d’ensemble des services et de leur interaction
 - [[Guide de Démarrage Rapide]] — Premiers pas pour lancer la plateforme
 - [[FAQ]] — Questions fréquentes
