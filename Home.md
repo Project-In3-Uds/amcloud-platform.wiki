@@ -26,6 +26,7 @@ Vous trouverez ici des guides pour démarrer, comprendre la structure du dépôt
 - [[Scripts]] — Détail des scripts et comment les utiliser
 - [[Docker]] — Structure du dossier docker et explications des Dockerfiles
 - [[Environnements (.env)]] — Gestion des variables d’environnement et bonnes pratiques
+- [[Pratiques API REST]]
 - [[restClient-Test]] - Fichier de test de chaque service
 - [[Déploiement avec Docker Compose]] — Comment utiliser `docker-compose.yml`
 - [[Azure deployment]]
