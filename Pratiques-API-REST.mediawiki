@@ -1,0 +1,65 @@
+= Pratiques REST adoptées dans le projet Amcloud =
+
+== Généralités ==
+Les microservices Amcloud suivent une architecture RESTful cohérente basée sur les standards HTTP et des conventions claires pour faciliter la compréhension, l'intégration et la maintenance.
+
+== 1. Nommage des routes ==
+* Utilisation de noms de ressources au pluriel : '''/users''', '''/reservations''', '''/subscriptions'''
+* Pas de verbes dans les URIs. Les actions sont définies par la méthode HTTP.
+
+== 2. Méthodes HTTP ==
+* '''GET''' : Récupération d'une ou plusieurs ressources.
+* '''POST''' : Création d'une nouvelle ressource.
+* '''PUT''' : Mise à jour complète d'une ressource.
+* '''PATCH''' : Mise à jour partielle (rarement utilisé).
+* '''DELETE''' : Suppression d'une ressource.
+
+== 3. Format des données ==
+* Toutes les requêtes et réponses utilisent le format '''JSON'''.
+* L’en-tête HTTP '''Content-Type''' doit être '''application/json'''.
+
+== 4. Réponses standardisées ==
+=== Réponse de succès ===
+<syntaxhighlight lang="json">
+{
+  "status": "success",
+  "data": { ... }
+}
+</syntaxhighlight>
+
+=== Réponse d’erreur ===
+<syntaxhighlight lang="json">
+{
+  "status": "error",
+  "message": "Détails de l’erreur",
+  "code": 400
+}
+</syntaxhighlight>
+
+== 5. Statuts HTTP ==
+* '''200 OK''' : Requête réussie.
+* '''201 Created''' : Ressource créée.
+* '''204 No Content''' : Suppression réussie, sans contenu retourné.
+* '''400 Bad Request''' : Paramètre manquant ou invalide.
+* '''401 Unauthorized''' : Token JWT manquant ou invalide.
+* '''403 Forbidden''' : Accès refusé.
+* '''404 Not Found''' : Ressource inexistante.
+* '''500 Internal Server Error''' : Erreur inattendue côté serveur.
+
+== 6. Sécurité ==
+* Authentification via JWT.
+* Le token est transmis dans l'en-tête HTTP : '''Authorization: Bearer &lt;token&gt;'''.
+* Chaque service vérifie le token via la clé publique partagée.
+
+== 7. Organisation des endpoints ==
+* Les endpoints de chaque service commencent par un préfixe standard :
+** '''/auth/**''' pour IAM
+** '''/billing/**''' pour la facturation
+** '''/reservations/**''' pour les réservations
+** '''/notifications/**''' pour les alertes
+* Les chemins internes utilisent le format REST : '''/api/ressource/{id}'''
+
+== 8. Bonne pratiques supplémentaires ==
+* Utiliser les IDs dans les URL pour accéder aux entités spécifiques : '''/users/123'''
+* Retourner un corps vide avec un '''204''' lors d'une suppression réussie.
+* Ne jamais exposer d’informations sensibles dans les erreurs (ex. : stacktrace Java).
