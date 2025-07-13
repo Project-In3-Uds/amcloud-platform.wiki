@@ -1,3 +1,5 @@
+__TOC__
+
 = Présentation du Projet Amcloud Platform =
 
 == 1. Introduction ==
@@ -5,12 +7,37 @@
 * Contexte et enjeux
 * Public cible / utilisateurs principaux
 
-== 2. Architecture Technique ==
+== 2. Vue d'Ensemble & Architecture Globale ==
+* Présentation générale de la plateforme
 * Schéma d'ensemble (Cloud, VPC, Docker, microservices)
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-overview.png|thumb|Amcloud Overview]]
+
+== 3. Décomposition des Composants et Architecture Technique ==
 * Technologies utilisées (Azure, Docker, Spring, NGINX, etc.)
 * Sécurité et gestion des accès
+* Description des composants principaux
+**Diagrammes de composants :**
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/iam-component.png|thumb|IAM Component]]
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/reservation-component.png|thumb|Reservation Component]]
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/billing-component.png|thumb|Billing Component]]
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/invitation-component.png|thumb|Invitation Component]]
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/notification-component.png|thumb|Notification Component]]
 
-== 3. Modules et Fonctionnalités ==
+== 4. Déploiement et Infrastructure ==
+* Infrastructure Cloud (Azure, VPC, Docker)
+* Organisation du déploiement des microservices
+* Schéma de déploiement
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-deployment.png|thumb|Microservices Deployment]]
+
+== 5. Flux de Données et Scénarios Métier ==
+* Circulation des données entre les services
+* Principaux scénarios utilisateur
+* Diagramme de flux
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-dataflow.png|thumb|Microservices Dataflow]]
+* Diagramme de séquence du scénario cœur
+[[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-sequence.png|thumb|Main Scenario Sequence]]
+
+== 6. Modules et Fonctionnalités ==
 * IAM (Gestion des identités et accès)
 * Amcloud Core Services (microservices métiers)
 * Gestion de la configuration (Cloud Config)
@@ -18,33 +45,33 @@
 * Externalisation des secrets (Azure Key Vault)
 * Routage et proxy (NGINX)
 
-== 4. Pipeline CI/CD et Déploiement ==
+== 7. Pipeline CI/CD ==
 * Outils utilisés (VS Code, GitHub, GitHub Actions, Maven, Docker, ghcr.io)
 * Déroulement du pipeline (push, build, déploiement des images)
 * Automatisation et gestion des versions
 
-== 5. État d'Avancement ==
+== 8. État d'Avancement ==
 * Fonctionnalités développées
 * Fonctionnalités en cours
 * Prochaines étapes
 
-== 6. Points Forts et Innovations ==
+== 9. Points Forts et Innovations ==
 * Architecture scalable et modulaire
 * Sécurité renforcée
 * Facilité de déploiement et de maintenance
 * Intégration cloud native
 
-== 7. Difficultés rencontrées et solutions apportées ==
+== 10. Difficultés rencontrées et solutions apportées ==
 * Points techniques complexes
 * Problèmes d’intégration ou de déploiement
 * Solutions et bonnes pratiques mises en place
 
-== 8. Prochaines étapes et planning ==
+== 11. Prochaines étapes et planning ==
 * Roadmap court terme
 * Roadmap moyen terme
 * Livrables attendus
 
-== 9. Annexes ==
-* Diagrammes (déploiement, dataflow)
+== 12. Annexes ==
+* Diagrammes complémentaires
 * Liens vers la documentation technique
 * Liens vers le code source
