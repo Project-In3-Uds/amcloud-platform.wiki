@@ -1,0 +1,50 @@
+= Présentation du Projet Amcloud Platform =
+
+== 1. Introduction ==
+* Objectif général du projet
+* Contexte et enjeux
+* Public cible / utilisateurs principaux
+
+== 2. Architecture Technique ==
+* Schéma d'ensemble (Cloud, VPC, Docker, microservices)
+* Technologies utilisées (Azure, Docker, Spring, NGINX, etc.)
+* Sécurité et gestion des accès
+
+== 3. Modules et Fonctionnalités ==
+* IAM (Gestion des identités et accès)
+* Amcloud Core Services (microservices métiers)
+* Gestion de la configuration (Cloud Config)
+* Intégration des bases de données (PostgreSQL, MongoDB)
+* Externalisation des secrets (Azure Key Vault)
+* Routage et proxy (NGINX)
+
+== 4. Pipeline CI/CD et Déploiement ==
+* Outils utilisés (VS Code, GitHub, GitHub Actions, Maven, Docker, ghcr.io)
+* Déroulement du pipeline (push, build, déploiement des images)
+* Automatisation et gestion des versions
+
+== 5. État d'Avancement ==
+* Fonctionnalités développées
+* Fonctionnalités en cours
+* Prochaines étapes
+
+== 6. Points Forts et Innovations ==
+* Architecture scalable et modulaire
+* Sécurité renforcée
+* Facilité de déploiement et de maintenance
+* Intégration cloud native
+
+== 7. Difficultés rencontrées et solutions apportées ==
+* Points techniques complexes
+* Problèmes d’intégration ou de déploiement
+* Solutions et bonnes pratiques mises en place
+
+== 8. Prochaines étapes et planning ==
+* Roadmap court terme
+* Roadmap moyen terme
+* Livrables attendus
+
+== 9. Annexes ==
+* Diagrammes (déploiement, dataflow)
+* Liens vers la documentation technique
+* Liens vers le code source
