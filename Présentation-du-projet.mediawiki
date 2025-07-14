@@ -6,11 +6,14 @@ __TOC__
 * Objectif général du projet
 * Contexte et enjeux
 * Public cible / utilisateurs principaux
+'''À retenir :''' Fondations solides et déjà établies! 
 
 == 2. Vue d'Ensemble & Architecture Globale ==
 * Présentation générale de la plateforme
 * Schéma d'ensemble (Cloud, VPC, Docker, microservices)
 [[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-overview.png|thumb|Amcloud Overview]]
+
+'''À retenir :''' L'architecture microservices sur Azure/Docker assure une plateforme moderne, scalable et résiliente.
 
 == 3. Décomposition des Composants et Architecture Technique ==
 * Technologies utilisées (Azure, Docker, Spring, NGINX, etc.)
@@ -23,19 +26,25 @@ __TOC__
 [[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/invitation-component.png|thumb|Invitation Component]]
 [[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/notification-component.png|thumb|Notification Component]]
 
+'''À retenir :''' Une conception modulaire avec Spring Boot garantit des services robustes, sécurisés et faciles à maintenir.
+
 == 4. Déploiement et Infrastructure ==
 * Infrastructure Cloud (Azure, VPC, Docker)
 * Organisation du déploiement des microservices
 * Schéma de déploiement
 [[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-deployment.png|thumb|Microservices Deployment]]
 
+'''À retenir :''' L'infrastructure cloud sur Azure avec Docker offre un déploiement optimisé et une haute disponibilité.
+
 == 5. Flux de Données et Scénarios Métier ==
 * Circulation des données entre les services
 * Principaux scénarios utilisateur
 * Diagramme de flux
 [[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-dataflow.png|thumb|Microservices Dataflow]]
-* Diagramme de séquence du scénario cœur
+* Diagramme de séquence du scénario principal
 [[https://github.com/Project-In3-Uds/amcloud-platform/blob/main/docs/diagram-images/microservices-sequence.png|thumb|Main Scenario Sequence]]
+
+'''À retenir :''' Les flux de données sont clairs, sécurisés et optimisés pour des scénarios métier complexes.
 
 == 6. Modules et Fonctionnalités ==
 * IAM (Gestion des identités et accès)
@@ -44,22 +53,26 @@ __TOC__
 * Intégration des bases de données (PostgreSQL, MongoDB)
 * Externalisation des secrets (Azure Key Vault)
 * Routage et proxy (NGINX)
+'''À retenir :''' La plateforme est composée de modules spécialisés assurant une gestion efficace des fonctionnalités et de la sécurité.
 
 == 7. Pipeline CI/CD ==
 * Outils utilisés (VS Code, GitHub, GitHub Actions, Maven, Docker, ghcr.io)
 * Déroulement du pipeline (push, build, déploiement des images)
 * Automatisation et gestion des versions
+'''À retenir :''' Un pipeline CI/CD automatisé garantit des livraisons logicielles rapides et fiables. Il n'est pas encore effectif! 
 
 == 8. État d'Avancement ==
 * Fonctionnalités développées
 * Fonctionnalités en cours
 * Prochaines étapes
+'''À retenir :''' Les bases techniques sont solides, et le développement des fonctionnalités clés est bien engagé.
 
 == 9. Points Forts et Innovations ==
 * Architecture scalable et modulaire
 * Sécurité renforcée
 * Facilité de déploiement et de maintenance
 * Intégration cloud native
+'''À retenir :''' La plateforme se distingue par sa robustesse, sa sécurité et son efficacité opérationnelle.
 
 == 10. Difficultés rencontrées et solutions apportées ==
 * Points techniques complexes
